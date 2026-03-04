@@ -27,6 +27,12 @@
 		8FFD60542E849D0D0035E446 /* RegistrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FFD60532E849D0D0035E446 /* RegistrationView.swift */; };
 		8FFD60602E84A2F70035E446 /* MainAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FFD605F2E84A2F70035E446 /* MainAppView.swift */; };
 		8FFD60612E84A2F70035E446 /* DebugMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FFD605E2E84A2F70035E446 /* DebugMenuView.swift */; };
+		DA5853212F589B750020637B /* FoodAnalysisResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5853202F589B750020637B /* FoodAnalysisResult.swift */; };
+		DA5853232F589B910020637B /* FoodAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5853222F589B910020637B /* FoodAnalysisService.swift */; };
+		DA5853252F589BA40020637B /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5853242F589BA40020637B /* SpeechService.swift */; };
+		DA5853272F589BBD0020637B /* FoodAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5853262F589BBD0020637B /* FoodAnalysisViewModel.swift */; };
+		DA5853292F589BCE0020637B /* AnalyzingOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5853282F589BCE0020637B /* AnalyzingOverlayView.swift */; };
+		DA58532B2F589BE20020637B /* FoodAnalysisResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA58532A2F589BE20020637B /* FoodAnalysisResultView.swift */; };
 		E66D30242E7DA71900470B48 /* MockDeviceKitButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66D30232E7DA71900470B48 /* MockDeviceKitButton.swift */; };
 		E6A188482EB918740097D0E1 /* StreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6A188472EB918740097D0E1 /* StreamView.swift */; };
 		E6DA451D2E79A63100E3F688 /* MockDeviceCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DA45182E79A63100E3F688 /* MockDeviceCardView.swift */; };
@@ -79,6 +85,12 @@
 		8FFD60532E849D0D0035E446 /* RegistrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationView.swift; sourceTree = "<group>"; };
 		8FFD605E2E84A2F70035E446 /* DebugMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugMenuView.swift; sourceTree = "<group>"; };
 		8FFD605F2E84A2F70035E446 /* MainAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainAppView.swift; sourceTree = "<group>"; };
+		DA5853202F589B750020637B /* FoodAnalysisResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodAnalysisResult.swift; sourceTree = "<group>"; };
+		DA5853222F589B910020637B /* FoodAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodAnalysisService.swift; sourceTree = "<group>"; };
+		DA5853242F589BA40020637B /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		DA5853262F589BBD0020637B /* FoodAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodAnalysisViewModel.swift; sourceTree = "<group>"; };
+		DA5853282F589BCE0020637B /* AnalyzingOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzingOverlayView.swift; sourceTree = "<group>"; };
+		DA58532A2F589BE20020637B /* FoodAnalysisResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodAnalysisResultView.swift; sourceTree = "<group>"; };
 		E66D30232E7DA71900470B48 /* MockDeviceKitButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDeviceKitButton.swift; sourceTree = "<group>"; };
 		E699CC952E8150670052C240 /* CameraAccessTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CameraAccessTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6A188472EB918740097D0E1 /* StreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamView.swift; sourceTree = "<group>"; };
@@ -139,6 +151,7 @@
 				8F2D237F2E856711002D0588 /* DebugMenuViewModel.swift */,
 				8FD96B6F2E6F0A9800F56AB1 /* StreamSessionViewModel.swift */,
 				8F8F00772E8ACB4500A4BDAF /* WearablesViewModel.swift */,
+				DA5853262F589BBD0020637B /* FoodAnalysisViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -156,6 +169,7 @@
 				8FD96B752E6F0A9800F56AB1 /* StreamSessionView.swift */,
 				E6A188472EB918740097D0E1 /* StreamView.swift */,
 				E6FD3BCD2EB4D53A00E7FE5D /* NonStreamView.swift */,
+				DA58532A2F589BE20020637B /* FoodAnalysisResultView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -169,6 +183,8 @@
 				8FD96B782E6F0A9800F56AB1 /* CameraAccess.entitlements */,
 				8FD96B792E6F0A9800F56AB1 /* CameraAccessApp.swift */,
 				8FD96B7B2E6F0A9800F56AB1 /* Info.plist */,
+				DA58531E2F589B680020637B /* Models */,
+				DA58531F2F589B680020637B /* Services */,
 			);
 			path = CameraAccess;
 			sourceTree = "<group>";
@@ -181,6 +197,7 @@
 				8FFD5FF22E8422580035E446 /* CircleButton.swift */,
 				8FFD5FF32E8422580035E446 /* CustomButton.swift */,
 				E6DA45172E79A63100E3F688 /* CardView.swift */,
+				DA5853282F589BCE0020637B /* AnalyzingOverlayView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -192,6 +209,23 @@
 				8FFD602A2E8433E20035E446 /* MockDeviceViewModel.swift */,
 			);
 			path = MockDeviceKit;
+			sourceTree = "<group>";
+		};
+		DA58531E2F589B680020637B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DA5853202F589B750020637B /* FoodAnalysisResult.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DA58531F2F589B680020637B /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				DA5853222F589B910020637B /* FoodAnalysisService.swift */,
+				DA5853242F589BA40020637B /* SpeechService.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		E6DA451B2E79A63100E3F688 /* MockDeviceKit */ = {
@@ -311,6 +345,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8FD96B7F2E6F0A9800F56AB1 /* CameraAccessApp.swift in Sources */,
+				DA5853232F589B910020637B /* FoodAnalysisService.swift in Sources */,
 				8FD96B812E6F0A9800F56AB1 /* HomeScreenView.swift in Sources */,
 				8F2D23802E856711002D0588 /* DebugMenuViewModel.swift in Sources */,
 				8FFD60542E849D0D0035E446 /* RegistrationView.swift in Sources */,
@@ -320,16 +355,21 @@
 				8FFD602D2E8433E20035E446 /* MockDeviceViewModel.swift in Sources */,
 				E6DA451D2E79A63100E3F688 /* MockDeviceCardView.swift in Sources */,
 				E6DA451E2E79A63100E3F688 /* CardView.swift in Sources */,
+				DA5853292F589BCE0020637B /* AnalyzingOverlayView.swift in Sources */,
 				E6DA451F2E79A63100E3F688 /* MockDeviceKitView.swift in Sources */,
 				8FD96B872E6F0A9800F56AB1 /* StreamSessionViewModel.swift in Sources */,
 				8FD96B882E6F0A9800F56AB1 /* StreamSessionView.swift in Sources */,
 				8FFD60602E84A2F70035E446 /* MainAppView.swift in Sources */,
 				8FFD60612E84A2F70035E446 /* DebugMenuView.swift in Sources */,
+				DA58532B2F589BE20020637B /* FoodAnalysisResultView.swift in Sources */,
 				8FD96B8A2E6F0A9800F56AB1 /* PhotoPreviewView.swift in Sources */,
 				E66D30242E7DA71900470B48 /* MockDeviceKitButton.swift in Sources */,
 				8F8F00782E8ACB4600A4BDAF /* WearablesViewModel.swift in Sources */,
 				E6A188482EB918740097D0E1 /* StreamView.swift in Sources */,
+				DA5853272F589BBD0020637B /* FoodAnalysisViewModel.swift in Sources */,
+				DA5853212F589B750020637B /* FoodAnalysisResult.swift in Sources */,
 				8FFD5FF52E8422580035E446 /* CircleButton.swift in Sources */,
+				DA5853252F589BA40020637B /* SpeechService.swift in Sources */,
 				8FFD5FF62E8422580035E446 /* CustomButton.swift in Sources */,
 				E6FD3BCE2EB4D53A00E7FE5D /* NonStreamView.swift in Sources */,
 			);

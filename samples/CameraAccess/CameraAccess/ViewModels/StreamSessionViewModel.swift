@@ -40,6 +40,8 @@ class StreamSessionViewModel: ObservableObject {
   // Photo capture properties
   @Published var capturedPhoto: UIImage?
   @Published var showPhotoPreview: Bool = false
+  // When true, suppresses the photo preview sheet (used during food analysis capture)
+  var suppressPhotoPreview: Bool = false
   // The core DAT SDK StreamSession - handles all streaming operations
   private var streamSession: StreamSession
   // Listener tokens are used to manage DAT SDK event subscriptions
@@ -112,7 +114,9 @@ class StreamSessionViewModel: ObservableObject {
         guard let self else { return }
         if let uiImage = UIImage(data: photoData.data) {
           self.capturedPhoto = uiImage
-          self.showPhotoPreview = true
+          if !self.suppressPhotoPreview {
+            self.showPhotoPreview = true
+          }
         }
       }
     }

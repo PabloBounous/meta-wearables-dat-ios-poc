@@ -20,6 +20,7 @@ import SwiftUI
 struct StreamView: View {
   @ObservedObject var viewModel: StreamSessionViewModel
   @ObservedObject var wearablesVM: WearablesViewModel
+  @StateObject private var foodAnalysisVM = FoodAnalysisViewModel()
 
   var body: some View {
     ZStack {
@@ -43,11 +44,15 @@ struct StreamView: View {
           .foregroundColor(.white)
       }
 
-      // Bottom controls layer
+      // Analyzing overlay
+      if foodAnalysisVM.isAnalyzing {
+        AnalyzingOverlayView(statusMessage: foodAnalysisVM.statusMessage)
+      }
 
+      // Bottom controls layer
       VStack {
         Spacer()
-        ControlsView(viewModel: viewModel)
+        ControlsView(viewModel: viewModel, foodAnalysisVM: foodAnalysisVM)
       }
       .padding(.all, 24)
     }
@@ -69,12 +74,32 @@ struct StreamView: View {
         )
       }
     }
+    // Show food analysis results
+    .sheet(isPresented: $foodAnalysisVM.showResults) {
+      FoodAnalysisResultView(
+        viewModel: foodAnalysisVM,
+        onDismiss: {
+          foodAnalysisVM.dismiss()
+        }
+      )
+    }
+    // Food analysis error alert
+    .alert("Analysis Error", isPresented: Binding(
+      get: { foodAnalysisVM.hasError },
+      set: { if !$0 { foodAnalysisVM.dismiss() } }
+    )) {
+      Button("OK") { foodAnalysisVM.dismiss() }
+    } message: {
+      Text(foodAnalysisVM.statusMessage)
+    }
   }
 }
 
 // Extracted controls for clarity
 struct ControlsView: View {
   @ObservedObject var viewModel: StreamSessionViewModel
+  @ObservedObject var foodAnalysisVM: FoodAnalysisViewModel
+
   var body: some View {
     // Controls row
     HStack(spacing: 8) {
@@ -87,6 +112,15 @@ struct ControlsView: View {
           await viewModel.stopSession()
         }
       }
+
+      // Food analysis button
+      CircleButton(icon: "fork.knife", text: "Food") {
+        Task {
+          await foodAnalysisVM.analyzeFood(from: viewModel)
+        }
+      }
+      .disabled(foodAnalysisVM.isAnalyzing)
+      .opacity(foodAnalysisVM.isAnalyzing ? 0.6 : 1.0)
 
       // Photo button
       CircleButton(icon: "camera.fill", text: nil) {

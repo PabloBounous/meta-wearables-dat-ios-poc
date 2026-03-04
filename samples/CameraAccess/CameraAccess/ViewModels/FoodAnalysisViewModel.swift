@@ -2,8 +2,8 @@
  * Food Analysis View Model
  *
  * Orchestrates the capture-analyze-display-speak flow for food analysis.
- * Captures a photo from the glasses via StreamSessionViewModel, sends it to the
- * Llama Vision API, and manages the result display and speech output.
+ * Captures a photo from the glasses via StreamSessionViewModel, analyzes it
+ * on-device using Apple Vision, and manages the result display and speech output.
  */
 
 import SwiftUI
@@ -56,7 +56,7 @@ class FoodAnalysisViewModel: ObservableObject {
         case .capturing:
             return "Capturing photo from glasses..."
         case .analyzing:
-            return "Analyzing food with AI..."
+            return "Analyzing food on-device..."
         case .completed:
             return "Analysis complete"
         case .error(let message):
@@ -69,7 +69,7 @@ class FoodAnalysisViewModel: ObservableObject {
         return false
     }
 
-    /// Main entry point: capture photo from glasses, then analyze with Llama Vision API
+    /// Main entry point: capture photo from glasses, then analyze with Apple Vision
     func analyzeFood(from streamViewModel: StreamSessionViewModel) async {
         state = .capturing
 

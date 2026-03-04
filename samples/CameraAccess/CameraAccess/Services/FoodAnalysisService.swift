@@ -36,6 +36,11 @@ class FoodAnalysisService {
             throw FoodAnalysisError.imageEncodingFailed
         }
 
+        #if targetEnvironment(simulator)
+        // VNClassifyImageRequest requires Neural Engine / GPU which is unavailable on the simulator.
+        // Return mock results so the full UI flow can be tested.
+        return mockResult()
+        #else
         let classifications = try await classifyImage(cgImage)
 
         // Filter to food-related classifications with meaningful confidence
@@ -46,33 +51,47 @@ class FoodAnalysisService {
         }
 
         return buildResult(from: foodItems)
+        #endif
     }
+
+    // MARK: - Simulator Mock
+
+    #if targetEnvironment(simulator)
+    private func mockResult() -> FoodAnalysisResult {
+        FoodAnalysisResult(
+            totalCalories: "450",
+            ingredients: [
+                IngredientItem(name: "Grilled Chicken (85% match)", estimatedCalories: "200 cal"),
+                IngredientItem(name: "Rice (72% match)", estimatedCalories: "150 cal"),
+                IngredientItem(name: "Vegetables (60% match)", estimatedCalories: "50 cal"),
+                IngredientItem(name: "Sauce (45% match)", estimatedCalories: "50 cal"),
+            ],
+            summary: "Detected: Grilled Chicken Plate. (Simulated — Vision requires a physical device.)",
+            rawResponse: "simulator_mock_response"
+        )
+    }
+    #endif
 
     // MARK: - Vision Classification
 
     private func classifyImage(_ cgImage: CGImage) async throws -> [VNClassificationObservation] {
-        try await withCheckedThrowingContinuation { continuation in
-            let request = VNClassifyImageRequest { request, error in
-                if let error {
-                    continuation.resume(throwing: FoodAnalysisError.classificationFailed(error.localizedDescription))
-                    return
-                }
-
-                guard let results = request.results as? [VNClassificationObservation] else {
-                    continuation.resume(throwing: FoodAnalysisError.classificationFailed("No results returned"))
-                    return
-                }
-
-                continuation.resume(returning: results)
-            }
-
+        // Run Vision classification off the main thread to avoid blocking UI
+        try await Task.detached {
+            let request = VNClassifyImageRequest()
             let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
+
             do {
                 try handler.perform([request])
             } catch {
-                continuation.resume(throwing: FoodAnalysisError.classificationFailed(error.localizedDescription))
+                throw FoodAnalysisError.classificationFailed(error.localizedDescription)
             }
-        }
+
+            guard let results = request.results else {
+                throw FoodAnalysisError.classificationFailed("No results returned")
+            }
+
+            return results
+        }.value
     }
 
     // MARK: - Food Filtering
